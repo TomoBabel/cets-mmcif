@@ -5,7 +5,8 @@ import pytest
 from pathlib import Path
 from validate_mmcif import validate, DictionaryNotFoundError, CifNotFoundError
 
-from cets_mmcif import conversion
+from cets_mmcif import conversion, validation
+from cets_mmcif.extractors import extract_em_image_recording, extract_em_volume_selection
 
 
 CETS_EXAMPLE = Path(__file__).parent / "input_data" / "CETS_example.json"
@@ -58,6 +59,9 @@ class TestCetsToMmcifOutput:
         "_em_tomography_specimen",
         "_em_image_recording",
         "_em_image_processing",
+        "_em_final_classification",
+        "_em_single_particle_entity",
+        "_em_image_scans",
         "_em_3d_reconstruction",
         "_em_software",
         "_em_map",
@@ -129,6 +133,68 @@ class TestCetsToMmcifOutput:
         """specimen_id must be set to the em_specimen FK placeholder."""
         assert "_em_imaging.specimen_id 1" in mmcif_text
 
+    # -- em_imaging: Instrument/AcquisitionSession-derived values ------------
+    def test_em_imaging_microscope_model_from_instrument(
+        self, mmcif_text: str
+    ) -> None:
+        """Resolved via TiltSeries.acquisition_session_id -> AcquisitionSession -> Instrument."""
+        assert "_em_imaging.microscope_model" in mmcif_text
+        assert "FEI TITAN KRIOS" in mmcif_text
+
+    def test_em_imaging_accelerating_voltage_is_integer_kv(
+        self, mmcif_text: str
+    ) -> None:
+        """Instrument.voltage (float kV) must be rounded to int for this mmCIF item."""
+        for line in mmcif_text.splitlines():
+            if "_em_imaging.accelerating_voltage" in line:
+                value = line.split()[-1]
+                assert value != "?"
+                assert value == "300"
+
+    def test_em_imaging_electron_source_mapped_to_mmcif_enum(
+        self, mmcif_text: str
+    ) -> None:
+        """CETS ElectronSource 'FEG' maps to the mmCIF enumeration value."""
+        assert "_em_imaging.electron_source" in mmcif_text
+        assert "FIELD EMISSION GUN" in mmcif_text
+
+    def test_em_imaging_nominal_cs_from_acquisition_session(
+        self, mmcif_text: str
+    ) -> None:
+        """nominal_cs comes from AcquisitionSession.spherical_aberration."""
+        for line in mmcif_text.splitlines():
+            if "_em_imaging.nominal_cs" in line:
+                value = line.split()[-1]
+                assert value != "?"
+                assert abs(float(value) - 2.7) < 1e-6
+
+    # -- em_image_recording: Instrument/exposure_time-derived values --------
+    def test_em_image_recording_film_or_detector_model_from_instrument(
+        self, mmcif_text: str
+    ) -> None:
+        assert "_em_image_recording.film_or_detector_model" in mmcif_text
+        assert "GATAN K3" in mmcif_text
+
+    def test_em_image_recording_average_exposure_time(
+        self, mmcif_text: str
+    ) -> None:
+        """Average of each TiltImage.exposure_time in the tilt series."""
+        for line in mmcif_text.splitlines():
+            if "_em_image_recording.average_exposure_time" in line:
+                value = line.split()[-1]
+                assert value != "?"
+                assert abs(float(value) - 3.0) < 1e-6
+
+    def test_em_image_recording_avg_electron_dose_per_image(
+        self, mmcif_text: str
+    ) -> None:
+        """Derived from consecutive TiltImage.accumulated_dose increments."""
+        for line in mmcif_text.splitlines():
+            if "_em_image_recording.avg_electron_dose_per_image" in line:
+                value = line.split()[-1]
+                assert value != "?"
+                assert float(value) > 0
+
     # -- em_specimen boolean flags -------------------------------------------
     def test_em_specimen_vitrification_applied(self, mmcif_text: str) -> None:
         assert "_em_specimen.vitrification_applied YES" in mmcif_text
@@ -169,6 +235,75 @@ class TestCetsToMmcifOutput:
     # -- em_tomography_specimen FK -------------------------------------------
     def test_em_tomography_specimen_fk(self, mmcif_text: str) -> None:
         assert "_em_tomography_specimen.specimen_id 1" in mmcif_text
+
+
+class TestAcquisitionOrderAwareDoseAveraging:
+    """
+    The shared CETS_example.json fixture happens to already list its tilt
+    images in acquisition order, so it can't tell apart a correct
+    acquisition_order-based derivation from a naive one over the raw list.
+    These call extract_em_image_recording() directly with a tilt series
+    whose image list order (by section/tilt angle) is deliberately NOT its
+    acquisition order, as in a dose-symmetric collection scheme.
+    """
+
+    @staticmethod
+    def _region(images):
+        return {"tilt_series": [{"images": images}]}
+
+    def test_average_dose_uses_acquisition_order_not_list_order(self) -> None:
+        # Acquired in the order dose=0 -> 2 -> 4 -> 6 (increment 2 each time),
+        # but listed here by section/tilt angle, out of that order.
+        images = [
+            {"acquisition_order": 2, "accumulated_dose": 4.0},
+            {"acquisition_order": 0, "accumulated_dose": 0.0},
+            {"acquisition_order": 3, "accumulated_dose": 6.0},
+            {"acquisition_order": 1, "accumulated_dose": 2.0},
+        ]
+        result = extract_em_image_recording(self._region(images), region_index=1)
+        assert result.avg_electron_dose_per_image == pytest.approx(2.0)
+
+    def test_average_dose_falls_back_to_list_order_without_acquisition_order(
+        self,
+    ) -> None:
+        images = [
+            {"accumulated_dose": 0.0},
+            {"accumulated_dose": 3.0},
+            {"accumulated_dose": 7.0},
+        ]
+        result = extract_em_image_recording(self._region(images), region_index=1)
+        assert result.avg_electron_dose_per_image == pytest.approx(3.5)
+
+    def test_average_dose_none_with_fewer_than_two_doses(self) -> None:
+        images = [{"accumulated_dose": 1.0}]
+        result = extract_em_image_recording(self._region(images), region_index=1)
+        assert result.avg_electron_dose_per_image is None
+
+
+class TestVolumeSelectionFromPointAnnotations:
+    """
+    CETS has no direct 'number of subtomograms extracted' field; it's
+    approximated by counting coordinates across the region's point-type
+    annotations. The shared fixture has no annotations, so these exercise
+    that path directly.
+    """
+
+    def test_counts_points_across_point_annotations(self) -> None:
+        region = {
+            "tomograms": [{"id": "tomo-1"}, {"id": "tomo-2"}],
+            "annotations": [
+                {"annotation_type": "point_set_3D", "origin3D": [[0, 0, 0], [1, 1, 1], [2, 2, 2]]},
+                {"annotation_type": "segmentation_mask_3D"},  # not a point annotation
+            ],
+        }
+        result = extract_em_volume_selection(region, region_index=1)
+        assert result is not None
+        assert result.num_tomograms == 2
+        assert result.num_volumes_extracted == 3
+
+    def test_none_without_point_annotations(self) -> None:
+        region = {"tomograms": [{"id": "tomo-1"}], "annotations": []}
+        assert extract_em_volume_selection(region, region_index=1) is None
 
 
 class TestPdbeValidator:
@@ -271,3 +406,16 @@ class TestPdbeValidator:
                 f"{len(mandatory_errors)} mandatory-item error(s) in "
                 f"pipeline-owned EM categories:\n{detail}"
             )
+
+
+class TestGemmiValidator:
+    """
+    gemmi checks the converted file against the dictionary's definitions, and
+    catches what the PDBe validator lets through, such as deprecated items.
+    """
+
+    def test_no_validation_errors(self, converted_mmcif: Path) -> None:
+
+        valid, messages = validation.mmcif_validation(converted_mmcif, TestPdbeValidator.DICT_PATH)
+
+        assert valid, "\n".join(m for m in messages if "category indicated" not in m)

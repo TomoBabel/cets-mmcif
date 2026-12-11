@@ -25,7 +25,7 @@ class EmImaging(BaseModel):
     specimen_holder_model: Optional[str] = None
     details: Optional[str] = None
     date: Optional[str] = None
-    accelerating_voltage: Optional[float] = None
+    accelerating_voltage: Optional[int] = None  # mmCIF dictionary type is int (kilovolts)
     illumination_mode: Optional[str] = None
     mode: Optional[str] = None
     nominal_cs: Optional[float] = None
@@ -152,7 +152,7 @@ class EmVolumeSelection(BaseModel):
     
     details: Optional[str] = None
     id: int
-    image_processing_id: str
+    image_processing_id: int  # FK -> em_image_processing.id, which is int elsewhere in this converter
     method: Optional[str] = None
     num_tomograms: Optional[int] = None
     num_volumes_extracted: Optional[int] = None
@@ -194,7 +194,7 @@ class EmFinalClassification(BaseModel):
     avg_num_images_per_class: Optional[int] = None
     details: Optional[str] = None
     id: int
-    image_processing_id: str
+    image_processing_id: int  # FK -> em_image_processing.id, which is int elsewhere in this converter
     num_classes: Optional[int] = None
     type: Optional[str] = None
 
@@ -226,8 +226,7 @@ class EmSingleParticleEntity(BaseModel):
     
     entry_id: str
     id: int
-    symmetry_type: Optional[str] = None
-    image_processing_id: Optional[str] = None
+    image_processing_id: Optional[int] = None  # FK -> em_image_processing.id, which is int elsewhere in this converter
     point_symmetry: Optional[str] = None
 
 
@@ -345,5 +344,5 @@ class EmImageScans(BaseModel):
     dimension_height: Optional[int] = None
     dimension_width: Optional[int] = None
     frames_per_image: Optional[int] = None
-    image_recording_id: Optional[str] = None
+    image_recording_id: Optional[int] = None  # FK -> em_image_recording.id, which is int elsewhere in this converter
     used_frames_per_image: Optional[int] = None

@@ -11,6 +11,5 @@ def extract_em_single_particle_entity(
         entry_id=dataset_name,
         id=region_index,
         image_processing_id=region_index,
-        symmetry_type=None,
         point_symmetry=None
     )

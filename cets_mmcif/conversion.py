@@ -11,6 +11,10 @@ from cets_mmcif.extractors import (
     extract_em_tomography_specimen,
     extract_em_image_recording,
     extract_em_image_processing,
+    extract_em_volume_selection,
+    extract_em_final_classification,
+    extract_em_single_particle_entity,
+    extract_em_image_scans,
     extract_em_3d_reconstruction,
     extract_em_software,
     extract_em_specimen,
@@ -24,6 +28,37 @@ from cets_mmcif.utilities import add_category_separators
 logger = logging.getLogger(__name__)
 
 
+def _resolve_instrument_and_session(
+    region: dict,
+    acquisition_sessions_by_id: dict,
+    instruments_by_id: dict,
+):
+    """
+    Resolve the Instrument and AcquisitionSession used for a region's
+    (first) tilt series, via TiltSeries.acquisition_session_id ->
+    AcquisitionSession.instrument_id -> Instrument.
+
+    Returns (instrument, acquisition_session), either of which may be None
+    if the region has no tilt series or the reference can't be resolved.
+    """
+    tilt_series_list = region.get("tilt_series", [])
+    if not tilt_series_list:
+        return None, None
+
+    session_id = tilt_series_list[0].get("acquisition_session_id")
+    acquisition_session = (
+        acquisition_sessions_by_id.get(session_id) if session_id else None
+    )
+
+    instrument = None
+    if acquisition_session:
+        instrument_id = acquisition_session.get("instrument_id")
+        if instrument_id:
+            instrument = instruments_by_id.get(instrument_id)
+
+    return instrument, acquisition_session
+
+
 def convert_cets_to_mmcif(
     cets_input_path: Path,
     mmcif_output_path: Path
@@ -35,6 +70,17 @@ def convert_cets_to_mmcif(
 
     dataset_name = cets_data.get("name", "unknown")
     regions = cets_data.get("regions", [])
+
+    instruments_by_id = {
+        instrument["id"]: instrument
+        for instrument in cets_data.get("instruments", [])
+        if instrument.get("id") is not None
+    }
+    acquisition_sessions_by_id = {
+        session["id"]: session
+        for session in cets_data.get("acquisition_sessions", [])
+        if session.get("id") is not None
+    }
 
     doc = gemmi.cif.Document()
     block = doc.add_new_block(dataset_name)
@@ -53,6 +99,10 @@ def convert_cets_to_mmcif(
     tomo_specimen_data = []
     recording_data = []
     processing_data = []
+    volume_selection_data = []
+    final_classification_data = []
+    single_particle_entity_data = []
+    image_scans_data = []
     reconstruction_data = []
     software_data = []
     map_data = []
@@ -64,7 +114,14 @@ def convert_cets_to_mmcif(
 
         specimen_data.append(extract_em_specimen(region_index))
 
-        imaging = extract_em_imaging(region, dataset_name, region_index)
+        instrument, acquisition_session = _resolve_instrument_and_session(
+            region, acquisition_sessions_by_id, instruments_by_id
+        )
+
+        imaging = extract_em_imaging(
+            region, dataset_name, region_index,
+            instrument=instrument, acquisition_session=acquisition_session,
+        )
         if imaging:
             imaging_data.append(imaging)
 
@@ -74,8 +131,24 @@ def convert_cets_to_mmcif(
 
         optics_data.append(extract_em_imaging_optics(region, region_index))
         tomo_specimen_data.append(extract_em_tomography_specimen(region_index))
-        recording_data.append(extract_em_image_recording(region, region_index))
+        recording_data.append(
+            extract_em_image_recording(region, region_index, instrument=instrument)
+        )
         processing_data.append(extract_em_image_processing(region, region_index))
+
+        volume_selection = extract_em_volume_selection(region, region_index)
+        if volume_selection:
+            volume_selection_data.append(volume_selection)
+
+        final_classification_data.append(
+            extract_em_final_classification(region, region_index)
+        )
+        single_particle_entity_data.append(
+            extract_em_single_particle_entity(region, dataset_name, region_index)
+        )
+        image_scans_data.append(
+            extract_em_image_scans(region, dataset_name, region_index)
+        )
 
         reconstruction = extract_em_3d_reconstruction(region, dataset_name, region_index)
         if reconstruction:
@@ -101,6 +174,10 @@ def convert_cets_to_mmcif(
     serialize_category(block, tomo_specimen_data)
     serialize_category(block, recording_data)
     serialize_category(block, processing_data)
+    serialize_category(block, volume_selection_data)
+    serialize_category(block, final_classification_data)
+    serialize_category(block, single_particle_entity_data)
+    serialize_category(block, image_scans_data)
     serialize_category(block, reconstruction_data)
     serialize_category(block, software_data)
     serialize_category(block, map_data)

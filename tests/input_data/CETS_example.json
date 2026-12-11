@@ -1,5 +1,28 @@
 {
   "name": "CETS-EXAMPLE",
+  "instruments": [
+    {
+      "id": "instrument-1",
+      "name": "Krios 1",
+      "microscope_model": "FEI TITAN KRIOS",
+      "voltage": 300.0,
+      "electron_source": "FEG",
+      "detector_model": "GATAN K3 (6k x 4k)"
+    }
+  ],
+  "acquisition_sessions": [
+    {
+      "id": "session-1",
+      "name": "Session 1",
+      "instrument_id": "instrument-1",
+      "dose_rate": 8.0,
+      "detector_dose_rate": 40.0,
+      "amplitude_contrast": 0.08,
+      "spherical_aberration": 2.7,
+      "tilt_axis_angle": 85.3,
+      "handedness": "right_handed"
+    }
+  ],
   "regions": [
     {
       "id": "Control_TS_006",
@@ -5832,7 +5855,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 0,
-              "movie_stack_id": "Control_TS_006_movie_stack_000"
+              "movie_stack_id": "Control_TS_006_movie_stack_000",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5844,7 +5868,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 1,
-              "movie_stack_id": "Control_TS_006_movie_stack_001"
+              "movie_stack_id": "Control_TS_006_movie_stack_001",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5856,7 +5881,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 2,
-              "movie_stack_id": "Control_TS_006_movie_stack_002"
+              "movie_stack_id": "Control_TS_006_movie_stack_002",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5868,7 +5894,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 3,
-              "movie_stack_id": "Control_TS_006_movie_stack_003"
+              "movie_stack_id": "Control_TS_006_movie_stack_003",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5880,7 +5907,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 4,
-              "movie_stack_id": "Control_TS_006_movie_stack_004"
+              "movie_stack_id": "Control_TS_006_movie_stack_004",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5892,7 +5920,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 5,
-              "movie_stack_id": "Control_TS_006_movie_stack_005"
+              "movie_stack_id": "Control_TS_006_movie_stack_005",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5904,7 +5933,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 6,
-              "movie_stack_id": "Control_TS_006_movie_stack_006"
+              "movie_stack_id": "Control_TS_006_movie_stack_006",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5916,7 +5946,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 7,
-              "movie_stack_id": "Control_TS_006_movie_stack_007"
+              "movie_stack_id": "Control_TS_006_movie_stack_007",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5928,7 +5959,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 8,
-              "movie_stack_id": "Control_TS_006_movie_stack_008"
+              "movie_stack_id": "Control_TS_006_movie_stack_008",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5940,7 +5972,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 9,
-              "movie_stack_id": "Control_TS_006_movie_stack_009"
+              "movie_stack_id": "Control_TS_006_movie_stack_009",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5952,7 +5985,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 10,
-              "movie_stack_id": "Control_TS_006_movie_stack_010"
+              "movie_stack_id": "Control_TS_006_movie_stack_010",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5964,7 +5998,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 11,
-              "movie_stack_id": "Control_TS_006_movie_stack_011"
+              "movie_stack_id": "Control_TS_006_movie_stack_011",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -5976,7 +6011,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 12,
-              "movie_stack_id": "Control_TS_006_movie_stack_012"
+              "movie_stack_id": "Control_TS_006_movie_stack_012",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -5988,7 +6024,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 13,
-              "movie_stack_id": "Control_TS_006_movie_stack_013"
+              "movie_stack_id": "Control_TS_006_movie_stack_013",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6000,7 +6037,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 14,
-              "movie_stack_id": "Control_TS_006_movie_stack_014"
+              "movie_stack_id": "Control_TS_006_movie_stack_014",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6012,7 +6050,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 15,
-              "movie_stack_id": "Control_TS_006_movie_stack_015"
+              "movie_stack_id": "Control_TS_006_movie_stack_015",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6024,7 +6063,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 16,
-              "movie_stack_id": "Control_TS_006_movie_stack_016"
+              "movie_stack_id": "Control_TS_006_movie_stack_016",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6036,7 +6076,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 17,
-              "movie_stack_id": "Control_TS_006_movie_stack_017"
+              "movie_stack_id": "Control_TS_006_movie_stack_017",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6048,7 +6089,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 18,
-              "movie_stack_id": "Control_TS_006_movie_stack_018"
+              "movie_stack_id": "Control_TS_006_movie_stack_018",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6060,7 +6102,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 19,
-              "movie_stack_id": "Control_TS_006_movie_stack_019"
+              "movie_stack_id": "Control_TS_006_movie_stack_019",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6072,7 +6115,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 20,
-              "movie_stack_id": "Control_TS_006_movie_stack_020"
+              "movie_stack_id": "Control_TS_006_movie_stack_020",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6084,7 +6128,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 21,
-              "movie_stack_id": "Control_TS_006_movie_stack_021"
+              "movie_stack_id": "Control_TS_006_movie_stack_021",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6096,7 +6141,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 22,
-              "movie_stack_id": "Control_TS_006_movie_stack_022"
+              "movie_stack_id": "Control_TS_006_movie_stack_022",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6108,7 +6154,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 23,
-              "movie_stack_id": "Control_TS_006_movie_stack_023"
+              "movie_stack_id": "Control_TS_006_movie_stack_023",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6120,7 +6167,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 24,
-              "movie_stack_id": "Control_TS_006_movie_stack_024"
+              "movie_stack_id": "Control_TS_006_movie_stack_024",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6132,7 +6180,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 25,
-              "movie_stack_id": "Control_TS_006_movie_stack_025"
+              "movie_stack_id": "Control_TS_006_movie_stack_025",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6144,7 +6193,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 26,
-              "movie_stack_id": "Control_TS_006_movie_stack_026"
+              "movie_stack_id": "Control_TS_006_movie_stack_026",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6156,7 +6206,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 27,
-              "movie_stack_id": "Control_TS_006_movie_stack_027"
+              "movie_stack_id": "Control_TS_006_movie_stack_027",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6168,7 +6219,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 28,
-              "movie_stack_id": "Control_TS_006_movie_stack_028"
+              "movie_stack_id": "Control_TS_006_movie_stack_028",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6180,7 +6232,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 29,
-              "movie_stack_id": "Control_TS_006_movie_stack_029"
+              "movie_stack_id": "Control_TS_006_movie_stack_029",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6192,7 +6245,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 30,
-              "movie_stack_id": "Control_TS_006_movie_stack_030"
+              "movie_stack_id": "Control_TS_006_movie_stack_030",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6204,7 +6258,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 31,
-              "movie_stack_id": "Control_TS_006_movie_stack_031"
+              "movie_stack_id": "Control_TS_006_movie_stack_031",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6216,7 +6271,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 32,
-              "movie_stack_id": "Control_TS_006_movie_stack_032"
+              "movie_stack_id": "Control_TS_006_movie_stack_032",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6228,7 +6284,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 34,
-              "movie_stack_id": "Control_TS_006_movie_stack_034"
+              "movie_stack_id": "Control_TS_006_movie_stack_034",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6240,7 +6297,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 36,
-              "movie_stack_id": "Control_TS_006_movie_stack_036"
+              "movie_stack_id": "Control_TS_006_movie_stack_036",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6252,7 +6310,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 38,
-              "movie_stack_id": "Control_TS_006_movie_stack_038"
+              "movie_stack_id": "Control_TS_006_movie_stack_038",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6264,7 +6323,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 39,
-              "movie_stack_id": "Control_TS_006_movie_stack_039"
+              "movie_stack_id": "Control_TS_006_movie_stack_039",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6276,7 +6336,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 40,
-              "movie_stack_id": "Control_TS_006_movie_stack_040"
+              "movie_stack_id": "Control_TS_006_movie_stack_040",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6288,7 +6349,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 42,
-              "movie_stack_id": "Control_TS_006_movie_stack_042"
+              "movie_stack_id": "Control_TS_006_movie_stack_042",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6300,7 +6362,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 44,
-              "movie_stack_id": "Control_TS_006_movie_stack_044"
+              "movie_stack_id": "Control_TS_006_movie_stack_044",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6312,7 +6375,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 46,
-              "movie_stack_id": "Control_TS_006_movie_stack_046"
+              "movie_stack_id": "Control_TS_006_movie_stack_046",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6324,7 +6388,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 47,
-              "movie_stack_id": "Control_TS_006_movie_stack_047"
+              "movie_stack_id": "Control_TS_006_movie_stack_047",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6336,7 +6401,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 48,
-              "movie_stack_id": "Control_TS_006_movie_stack_048"
+              "movie_stack_id": "Control_TS_006_movie_stack_048",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6348,7 +6414,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 49,
-              "movie_stack_id": "Control_TS_006_movie_stack_049"
+              "movie_stack_id": "Control_TS_006_movie_stack_049",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6360,7 +6427,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 50,
-              "movie_stack_id": "Control_TS_006_movie_stack_050"
+              "movie_stack_id": "Control_TS_006_movie_stack_050",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6372,7 +6440,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 51,
-              "movie_stack_id": "Control_TS_006_movie_stack_051"
+              "movie_stack_id": "Control_TS_006_movie_stack_051",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6384,7 +6453,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 52,
-              "movie_stack_id": "Control_TS_006_movie_stack_052"
+              "movie_stack_id": "Control_TS_006_movie_stack_052",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6396,7 +6466,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 53,
-              "movie_stack_id": "Control_TS_006_movie_stack_053"
+              "movie_stack_id": "Control_TS_006_movie_stack_053",
+              "exposure_time": 4.0
             },
             {
               "width": 5760,
@@ -6408,7 +6479,8 @@
               "ctf_metadata": null,
               "path": null,
               "section": 54,
-              "movie_stack_id": "Control_TS_006_movie_stack_054"
+              "movie_stack_id": "Control_TS_006_movie_stack_054",
+              "exposure_time": 2.0
             },
             {
               "width": 5760,
@@ -6420,10 +6492,12 @@
               "ctf_metadata": null,
               "path": null,
               "section": 55,
-              "movie_stack_id": "Control_TS_006_movie_stack_055"
+              "movie_stack_id": "Control_TS_006_movie_stack_055",
+              "exposure_time": 4.0
             }
           ],
-          "movie_stack_series_id": "Control_TS_006_movie_stack_series"
+          "movie_stack_series_id": "Control_TS_006_movie_stack_series",
+          "acquisition_session_id": "session-1"
         }
       ],
       "alignments": [],

@@ -1,5 +1,3 @@
-"""CETS to mmCIF category extractors."""
-
 from .em_experiment import extract_em_experiment
 from .em_imaging import extract_em_imaging
 from .em_tomography import extract_em_tomography
